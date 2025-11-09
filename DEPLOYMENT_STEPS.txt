@@ -1,0 +1,116 @@
+═══════════════════════════════════════════════════════════════
+  AUTOMATED DEPLOYMENT GUIDE
+═══════════════════════════════════════════════════════════════
+
+STEP 1: CREATE GITHUB REPOSITORY
+──────────────────────────────────────────────────────────────
+
+1. Go to: https://github.com/janabsyco4-3866
+2. Click the "+" icon (top right) → "New repository"
+3. Repository name: ai-ecommerce-platform
+4. Description: AI-Powered E-Commerce Platform
+5. Keep it Public
+6. DO NOT check any boxes (no README, no .gitignore, no license)
+7. Click "Create repository"
+
+
+STEP 2: CREATE PERSONAL ACCESS TOKEN
+──────────────────────────────────────────────────────────────
+
+1. Go to: https://github.com/settings/tokens
+2. Click "Generate new token" → "Generate new token (classic)"
+3. Note: "AI Ecommerce Deploy"
+4. Expiration: 90 days (or No expiration)
+5. Select scopes:
+   ✓ repo (check all repo boxes)
+6. Click "Generate token"
+7. COPY THE TOKEN (starts with ghp_...)
+8. Save it somewhere safe - you'll need it in the next step!
+
+
+STEP 3: FIX ANTIVIRUS BLOCKING GIT
+──────────────────────────────────────────────────────────────
+
+Your antivirus is blocking git.exe. Choose one option:
+
+Option A: Add Git to Exclusions
+1. Open Windows Security
+2. Virus & threat protection → Manage settings
+3. Exclusions → Add or remove exclusions
+4. Add: C:\Program Files\Git\cmd\git.exe
+
+Option B: Temporarily Disable Antivirus
+1. Right-click antivirus icon in system tray
+2. Disable for 10 minutes
+3. Run the deployment script
+4. Re-enable antivirus
+
+
+STEP 4: RUN DEPLOYMENT SCRIPT
+──────────────────────────────────────────────────────────────
+
+1. Double-click: deploy-to-github.bat
+2. The script will configure git and push your code
+3. When asked for password, paste your Personal Access Token
+   (NOT your GitHub password!)
+4. Press Enter
+
+
+STEP 5: DEPLOY TO VERCEL
+──────────────────────────────────────────────────────────────
+
+1. Go to: https://vercel.com/
+2. Click "Sign Up" or "Login"
+3. Choose "Continue with GitHub"
+4. Authorize Vercel
+5. Click "Add New Project"
+6. Find "ai-ecommerce-platform"
+7. Click "Import"
+8. Configure:
+   
+   Root Directory: frontend
+   Framework: Next.js (auto-detected)
+
+9. Add Environment Variables:
+
+   NEXT_PUBLIC_API_URL
+   https://mistrustful-raelyn-simply.ngrok-free.dev/api
+
+   NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY
+   pk_test_51SOjybFsAUb4gKn6SYm9xmCiVHgXyvhnIz5VrMEK02X772dYOQoh3UHIlNXtf9vT5UBzS19GfW9qXr9VZtY01Y4h006hoQfgFc
+
+10. Click "Deploy"
+11. Wait 2-3 minutes
+
+
+STEP 6: UPDATE BACKEND CORS
+──────────────────────────────────────────────────────────────
+
+After Vercel gives you a URL (like: https://ai-ecommerce-platform-xyz.vercel.app):
+
+1. Copy your Vercel URL
+2. Open: backend/src/index.ts
+3. Add your Vercel URL to the CORS origins array
+4. Restart your backend server
+
+
+STEP 7: TEST YOUR LIVE SITE!
+──────────────────────────────────────────────────────────────
+
+Visit your Vercel URL and test everything!
+
+
+═══════════════════════════════════════════════════════════════
+
+YOUR CREDENTIALS:
+- GitHub Username: janabsyco4-3866
+- GitHub Email: janabsyco4@gmail.com
+- Repository: https://github.com/janabsyco4-3866/ai-ecommerce-platform
+- ngrok URL: https://mistrustful-raelyn-simply.ngrok-free.dev
+
+IMPORTANT:
+✓ Keep backend running (npm start in backend folder)
+✓ Keep ngrok running (it's already running in Kiro)
+✓ Use Personal Access Token, not password!
+
+═══════════════════════════════════════════════════════════════
